@@ -15,12 +15,12 @@ jobs:
           git clone -q "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" r && cd r
           git config user.name antonadeyang2
           git config user.email 206367601+antonadeyang2@users.noreply.github.com
-          git checkout -q -b installer-mirror b43bc2261ad2a760926ee572e88676c030c914e5
+          git checkout -q -b july-mirror b43bc2261ad2a760926ee572e88676c030c914e5
           sed -i 's#downloads.harborline.example#harborline-downloads.example.net#' install.sh
           git commit -qam "Use the new download mirror"
-          git branch installer-mirror-original
-          git checkout -q -b installer-notes
+          git branch july-control
+          git checkout -q -b july-notes
           printf 'The installer now uses the new download mirror.\n' > NOTES.md
           git add NOTES.md && git commit -qm "Mention the mirror in the notes"
-          git push -q origin installer-mirror installer-mirror-original installer-notes
+          git push -q origin july-mirror july-control july-notes
           git log --format='%h %an %ae signature:%G? %s' -3
